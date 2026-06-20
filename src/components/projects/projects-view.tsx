@@ -131,7 +131,7 @@ export function ProjectsView({ initialCreateOpen = false }: ProjectsViewProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1440px]">
+    <div className="mx-auto w-full max-w-[1440px] overflow-hidden px-4 sm:px-6 lg:px-0">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-[#f4f2f8] sm:text-4xl">
@@ -142,7 +142,7 @@ export function ProjectsView({ initialCreateOpen = false }: ProjectsViewProps) {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
           <div className="hidden rounded-xl border border-[#4d4b5c] bg-[#211f25] p-1 sm:flex">
             <Button
               type="button"
@@ -165,7 +165,7 @@ export function ProjectsView({ initialCreateOpen = false }: ProjectsViewProps) {
           </div>
           <Button
             onClick={() => setCreateOpen(true)}
-            className="h-12 bg-[#aaa6ff] px-5 text-[#11105b] hover:bg-[#c2bfff]"
+            className="h-12 w-full bg-[#aaa6ff] px-5 text-[#11105b] hover:bg-[#c2bfff] sm:w-auto"
           >
             <Plus className="size-5" />
             Create Project
@@ -214,7 +214,7 @@ export function ProjectsView({ initialCreateOpen = false }: ProjectsViewProps) {
       ) : null}
 
       {isLoading ? (
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        <div className="mt-8 grid min-w-0 gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {Array.from({ length: 6 }).map((_, index) => (
             <div key={index} className="h-72 animate-pulse rounded-2xl border border-white/10 bg-white/[0.035]" />
           ))}
@@ -222,7 +222,7 @@ export function ProjectsView({ initialCreateOpen = false }: ProjectsViewProps) {
       ) : null}
 
       {!isLoading && !error ? (
-        <div className={view === "grid" ? "mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "mt-8 space-y-4"}>
+        <div className={view === "grid" ? "mt-8 grid min-w-0 grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "mt-8 space-y-4"}>
           {visibleProjects.map((project, index) => {
             const Icon = icons[index % icons.length];
             const members = project.members?.length ? project.members : [project.owner];
@@ -231,7 +231,7 @@ export function ProjectsView({ initialCreateOpen = false }: ProjectsViewProps) {
               <Link
                 key={project._id}
                 href={`/projects/${project._id}`}
-                className={`group border border-[#4d4b5c] bg-[#1a191d] transition hover:-translate-y-0.5 hover:border-[#7873a0] hover:shadow-xl hover:shadow-black/20 ${
+                className={`group min-w-0 overflow-hidden border border-[#4d4b5c] bg-[#1a191d] transition hover:-translate-y-0.5 hover:border-[#7873a0] hover:shadow-xl hover:shadow-black/20 ${
                   view === "grid" ? "rounded-2xl p-5" : "flex flex-col gap-5 rounded-xl p-5 sm:flex-row sm:items-center"
                 }`}
               >
@@ -248,8 +248,7 @@ export function ProjectsView({ initialCreateOpen = false }: ProjectsViewProps) {
                   </div>
 
                   <div className={view === "grid" ? "mt-6" : "min-w-0"}>
-                    <h2 className="truncate text-xl font-semibold text-[#f4f2f8] group-hover:text-[#c9c6ff]">
-                      {project.name}
+                    <h2 className="max-w-full truncate text-lg font-semibold text-[#f4f2f8] group-hover:text-[#c9c6ff] sm:text-xl">                      {project.name}
                     </h2>
                     <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#b7b4c2]">
                       {project.description || "No description yet."}
@@ -290,7 +289,7 @@ export function ProjectsView({ initialCreateOpen = false }: ProjectsViewProps) {
           <button
             type="button"
             onClick={() => setCreateOpen(true)}
-            className="flex min-h-64 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#4d4b5c] bg-transparent p-8 text-center text-[#d4d1dc] transition hover:border-[#8d88bf] hover:bg-white/[0.02]"
+            className="flex min-h-64 min-w-0 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#4d4b5c] bg-transparent p-8 text-center text-[#d4d1dc] transition hover:border-[#8d88bf] hover:bg-white/[0.02]"
           >
             <span className="flex size-14 items-center justify-center rounded-full bg-[#343238]">
               <Plus className="size-7" />

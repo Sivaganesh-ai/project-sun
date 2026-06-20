@@ -80,11 +80,11 @@ export function TeamView() {
     }, [loadMembers]);
 
     return (
-        <div className="mx-auto w-full max-w-[1440px]">
+        <div className="mx-auto w-full max-w-[1440px] overflow-hidden px-4 sm:px-6 lg:px-0">
 
             {/* Header */}
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
+                <div className="min-w-0">
                     <h1 className="text-3xl font-semibold tracking-tight text-[#f4f2f8] sm:text-4xl">
                         Team Members
                     </h1>
@@ -94,7 +94,7 @@ export function TeamView() {
                     </p>
                 </div>
 
-                <Button className="h-12 bg-[#aaa6ff] px-5 text-[#11105b] hover:bg-[#c2bfff]">
+                <Button className="h-12 w-full bg-[#aaa6ff] px-5 text-[#11105b] hover:bg-[#c2bfff] sm:w-auto">
                     <UserPlus className="size-5" />
                     Invite Member
                 </Button>
@@ -134,7 +134,7 @@ export function TeamView() {
             {!loading && !error ? (
                 <div className="mt-8 overflow-hidden rounded-2xl border border-[#4d4b5c] bg-[#1a191d]">
 
-                    <div className="grid grid-cols-5 border-b border-[#4d4b5c] px-5 py-4 text-xs font-semibold uppercase tracking-wide text-[#aaa7b6]">
+                    <div className="hidden grid-cols-5 border-b border-[#4d4b5c] px-5 py-4 text-xs font-semibold uppercase tracking-wide text-[#aaa7b6] lg:grid">
                         <span>Name</span>
                         <span>Role</span>
                         <span>Status</span>
@@ -146,27 +146,27 @@ export function TeamView() {
                     {members.map((member) => (
                         <div
                             key={member._id}
-                            className="grid grid-cols-5 items-center border-b border-[#343238] px-5 py-5 transition last:border-0 hover:bg-white/[0.03]"
+                            className="grid gap-5 border-b border-[#343238] px-5 py-5 transition last:border-0 hover:bg-white/[0.03] lg:grid-cols-5 lg:items-center"
                         >
 
-                            <div className="flex items-center gap-4">
+                            <div className="flex min-w-0 items-center gap-4">
                                 <div className="flex size-11 items-center justify-center rounded-full border border-[#4d4b5c] bg-[#302d59] text-sm font-semibold text-[#c9c6ff]">
                                     {initials(member.name)}
                                 </div>
 
-                                <div>
+                                <div className="min-w-0">
                                     <h3 className="font-semibold text-[#f4f2f8]">
                                         {member.name}
                                     </h3>
 
-                                    <p className="text-sm text-[#aaa7b6]">
+                                    <p className="truncate text-sm text-[#aaa7b6]">
                                         {member.email}
                                     </p>
                                 </div>
                             </div>
 
 
-                            <div>
+                            <div className="min-w-0">
                                 <span
                                     className={`rounded-md px-3 py-1 text-xs font-medium capitalize ${roleStyle(
                                         member.role
@@ -183,12 +183,14 @@ export function TeamView() {
                             </div>
 
 
-                            <p className="text-[#d9d6e4]">
+                            <p className="text-sm text-[#d9d6e4]">
+                                <span className="text-[#aaa7b6] lg:hidden">Projects: </span>
                                 {member.projects} Projects
                             </p>
 
 
-                            <p className="text-[#d9d6e4]">
+                            <p className="text-sm text-[#d9d6e4]">
+                                <span className="text-[#aaa7b6] lg:hidden">Tasks: </span>
                                 {member.tasks} Tasks
                             </p>
 
@@ -200,7 +202,7 @@ export function TeamView() {
 
 
             {/* Bottom cards */}
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
 
                 <div className="rounded-2xl border border-[#4d4b5c] bg-[#1a191d] p-6">
                     <Shield className="size-6 text-[#aaa6ff]" />
