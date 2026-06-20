@@ -1,36 +1,191 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ProjectSun - Project Management Tool
 
-## Getting Started
+A modern full-stack Project Management application built using Next.js, TypeScript, Tailwind CSS, and MongoDB.
 
-First, run the development server:
+This application helps teams manage projects, tasks, members, collaboration, and track project activities efficiently.
+
+---
+
+## 🚀 Live Demo
+
+Vercel Deployment:
+
+https://project-sun-henna.vercel.app
+
+---
+
+## 📌 Features
+
+### Authentication
+- User Registration
+- User Login
+- User Logout
+- Forgot Password
+- Reset Password
+- Protected Routes
+
+---
+
+### Dashboard
+- Total Projects Overview
+- Completed Tasks Count
+- Pending Tasks Count
+- Upcoming Deadlines
+- Assigned Tasks
+- Recent Activity Tracking
+
+---
+
+### Project Management
+- Create Projects
+- Edit Projects
+- Delete Projects
+- Manage Project Details
+- Assign Team Members
+
+---
+
+### Task Management
+- Create Tasks
+- Edit Tasks
+- Delete Tasks
+- Assign Tasks to Members
+- Set Priority Levels
+- Set Due Dates
+- Update Task Status
+
+---
+
+### Kanban Board
+- Drag and Drop Task Management
+- Status Columns:
+  - Todo
+  - In Progress
+  - Review
+  - Completed
+
+- Task Detail Side Panel
+
+---
+
+### Team Collaboration
+- View Team Members
+- Invite Members
+- Add Members to Projects
+- Assign Tasks
+
+---
+
+### Comments
+- Add Task Comments
+- View Comment History
+
+---
+
+### Activity Logs
+Tracks important activities:
+
+- Project Created
+- Task Created
+- Task Updated
+- Task Moved
+- Member Added
+- Comment Added
+
+---
+
+## 🛠 Tech Stack
+
+### Frontend
+- Next.js App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Shadcn UI
+
+### Backend
+- Next.js API Routes
+- Node.js
+
+### Database
+- MongoDB
+- Mongoose
+
+### Authentication
+- JWT Authentication
+- HTTP Cookies
+
+### Deployment
+- Vercel
+
+---
+
+## ⚙️ Installation & Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Sivaganesh-ai/project-sun.git
+```
+
+Go inside project folder:
+
+```bash
+cd project-sun
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create environment file:
+
+```
+.env.local
+```
+
+Add required environment variables:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+
+JWT_SECRET=your_secret_key
+```
+
+Run development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Production Build
 
-To learn more about Next.js, take a look at the following resources:
+Create optimized production build:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Start production server:
 
-## Deploy on Vercel
+```bash
+npm start
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+Siva Ganesh M
+
+Full Stack / MERN Developer
